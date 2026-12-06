@@ -1,4 +1,5 @@
 --- Day 1: Dusty Shed ---
+
 "So, you know how we've been having such bad weather?" The Elf's hat is almost
 blown off her head as she leads you further into the outskirts of the North
 Pole complex. "The planes haven't been able to fly for a while, which means
@@ -95,6 +96,7 @@ IDs which appear most often?
 > mostFrequent3 = map head . take 3 . reverse . sortWith length
 
 --- Part Two ---
+
 That worked perfectly! The Elves quickly locate all the contraptions,
 apparatuses, and gizmos they need.
 

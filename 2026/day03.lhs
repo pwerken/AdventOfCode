@@ -1,4 +1,5 @@
 --- Day 3: Foggy Forest ---
+
 The train comes to a stop in a large, misty forest. The Elves are here for
 petrichor, and they need the highest quality petrichor possible. The best
 petrichor comes from natural forests, but the Elves are having trouble
@@ -127,6 +128,7 @@ Analyze your map of all the trees in the area. How many squares does the map con
 >     corners = filter ((==) y . snd) $ ts
 
 --- Part Two ---
+
 As you're finishing your analysis, one of the Elves points out that the local
 afforestation protocols don't actually require that the trees be planted in a
 grid-aligned way. The resulting squares might be rotated!

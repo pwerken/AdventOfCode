@@ -1,4 +1,5 @@
 --- Day 2: Fulminating Farmland ---
+
 You ride the train to its first stop: a large farm surrounded by fields. The
 Elves explain that you're not actually here for anything the farm grows;
 apparently, this farm also collects thunder from passing storms. This explains
@@ -80,6 +81,7 @@ waypoint, what distance would the program cause the robot to travel?
 >       | otherwise = 1 + travel ws (p:ps)
 
 --- Part Two ---
+
 Unfortunately, you've confirmed the Elves' suspicions: this program simply
 won't take the robot far enough.
 

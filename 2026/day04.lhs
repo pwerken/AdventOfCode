@@ -1,4 +1,5 @@
 --- Day 4: Perilous Pier ---
+
 The ever-growing train slowly rolls to a stop near an array of shipping
 containers at the top secret North Pole port. Although these containers surely
 hold many useful things, the Elves are specifically looking for a shipment of
@@ -116,6 +117,7 @@ in the list. What is the total number of required instructions?
 > allSame (a:b:cs)  = a == b && allSame (b:cs)
 
 --- Part Two ---
+
 You give the Elves the barcode printer instructions, but there seems to have
 been a miscommunication. That document they gave you wasn't a list of barcodes
 - it was one barcode. They aren't sure how all the random newlines got in
