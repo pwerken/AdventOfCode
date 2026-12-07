@@ -93,11 +93,11 @@ every number reachable in at most three button presses?
 > {-# OPTIONS_GHC -Wno-x-partial #-}
 > import Helpers
 > import Data.Char (isDigit)
-> import Data.List (nub)
+> import Data.List (delete, nub)
 > import Text.ParserCombinators.ReadP
 > import Numeric (showOct)
 >
-> day05p1 = solve "05" $ sum . pressOnAll3 . parse
+> day05p1 = solve "05" $ sum . pressTrice . parse
 >
 > data Button = Append Int
 >             | Multiply Int
@@ -151,16 +151,22 @@ every number reachable in at most three button presses?
 >
 > e = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 >
-> pressAll :: Int -> [Button] -> [Int]
-> pressAll i = nub . map (pushButton i)
->
-> pressOnAll :: [Button] -> [Int] -> [Int]
-> pressOnAll bs = nub . concat . map (flip pressAll bs)
->
-> pressOnAll3 :: [Button] -> [Int]
-> pressOnAll3 bs = p . p . p $ [0]
+> pressAllOnce :: [Button] -> ([Int], [Int]) -> ([Int], [Int])
+> pressAllOnce bs (is, js) = let os = is ++ js
+>                                ks = rm os $ pressOnAll bs os
+>                             in (os, ks)
 >   where
->     p = pressOnAll bs
+>     rm = flip (foldl (flip delete))
+>     pressOnAll :: [Button] -> [Int] -> [Int]
+>     pressOnAll bs = nub . concat . map (flip pressAll bs)
+>     pressAll :: Int -> [Button] -> [Int]
+>     pressAll i = nub . map (pushButton i)
+>
+>
+> pressTrice :: [Button] -> [Int]
+> pressTrice bs = uncurry (++) . p . p . p $ ([], [0])
+>   where
+>     p = pressAllOnce bs
 
 --- Part Two ---
 
@@ -183,3 +189,11 @@ different numbers with any number of button presses. The sum of every distinct
 number you could obtain is 35332647.
 
 What is the sum of every number reachable in any number of button presses?
+
+>
+> day05p2 = solve "05" $ sum . pressMany . parse
+>
+> pressMany :: [Button] -> [Int]
+> pressMany bs = fst $ until ((==) 0 . length . snd) (p) ([], [0])
+>   where
+>     p = pressAllOnce bs
