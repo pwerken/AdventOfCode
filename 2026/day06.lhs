@@ -55,7 +55,7 @@ ID of the light which is exactly in the middle of the grid?
 > import Data.List (groupBy, sort)
 > import qualified Data.Map as M
 >
-> day06p1 = solve "06" (show . findCenter . parse)
+> day06p1 = solve "06" $ findCenter . parse
 >
 > type Grid = M.Map Int [Int]
 >
@@ -73,10 +73,10 @@ ID of the light which is exactly in the middle of the grid?
 >     extractNodes = map (\xs -> (fst . head $ xs, map snd xs)) . groupNodes
 >
 > edges :: Grid -> (Grid, Grid) -- (Center, Edge)
-> edges = M.partition ((<) 3 . length)
+> edges = M.partition ((3 <) . length)
 >
 > removeEdge :: Grid -> Grid
-> removeEdge g = let (cs, es) = M.partition ((<) 3 . length) g
+> removeEdge g = let (cs, es) = edges g
 >                 in foldl (flip rmNode) cs . M.toList $ es
 >   where
 >     rmNode :: (Int, [Int]) -> Grid -> Grid
